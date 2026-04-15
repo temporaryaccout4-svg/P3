@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LOVE 💖</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: black;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+}
+
+/* PASSWORD SCREEN */
+#lockScreen {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    z-index: 10;
+}
+
+#lockScreen h2 {
+    color: white;
+    margin-bottom: 15px;
+}
+
+input {
+    padding: 10px;
+    border-radius: 20px;
+    border: none;
+    outline: none;
+    text-align: center;
+    width: 200px;
+}
+
+button {
+    margin-top: 10px;
+    padding: 10px 20px;
+    border-radius: 20px;
+    border: none;
+    background: #ff4e50;
+    color: white;
+    cursor: pointer;
+}
+
+/* MAIN */
+#mainContent {
+    display: none;
+}
+
+/* TEXT CENTER */
+.text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    z-index: 2;
+}
+
+/* MAIN TEXT */
+.mainText {
+    font-size: 10vw;
+    color: #ff4e50;
+    font-weight: bold;
+    text-shadow: 0 0 10px #ff4e50,
+                 0 0 20px #ff1e3c,
+                 0 0 40px #ff1e3c,
+                 0 0 80px #ff1e3c;
+    animation: pulse 2s infinite alternate;
+}
+
+/* SUB TEXT */
+.subText {
+    margin-top: 10px;
+    font-size: 5vw;
+    color: white;
+    opacity: 0.9;
+}
+
+/* ANIMATION */
+@keyframes pulse {
+    from { transform: scale(1); }
+    to { transform: scale(1.1); }
+}
+
+/* CANVAS */
+canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PASSWORD SCREEN -->
+<div id="lockScreen">
+    <h2>Enter Password 💖</h2>
+    <input type="text" id="password" placeholder="Enter secret 💌">
+    <button onclick="checkPassword()">Unlock</button>
+</div>
+
+<!-- MAIN CONTENT -->
+<div id="mainContent">
+    <canvas id="fireworks"></canvas>
+
+    <div class="text">
+        <div class="mainText">LOVE YOU MY MADAM 💖</div>
+        <div class="subText">Love you so so much 😘😘</div>
+    </div>
+</div>
+
+<script>
+/* PASSWORD */
+const correctPassword = "iloveyou"; // change this
+
+function checkPassword() {
+    const input = document.getElementById("password").value;
+
+    if (input === correctPassword) {
+        document.getElementById("lockScreen").style.display = "none";
+        document.getElementById("mainContent").style.display = "block";
+        startFireworks();
+    } else {
+        alert("Wrong password 💔");
+    }
+}
+
+/* FIREWORKS */
+function startFireworks() {
+    const canvas = document.getElementById("fireworks");
+    const ctx = canvas.getContext("2d");
+
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    let particles = [];
+
+    function createFirework(x, y) {
+        for (let i = 0; i < 60; i++) {
+            particles.push({
+                x: x,
+                y: y,
+                speedX: (Math.random() - 0.5) * 6,
+                speedY: (Math.random() - 0.5) * 6,
+                life: 100
+            });
+        }
+    }
+
+    function update() {
+        ctx.fillStyle = "rgba(0,0,0,0.2)";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        particles.forEach((p, i) => {
+            p.x += p.speedX;
+            p.y += p.speedY;
+            p.life--;
+
+            ctx.fillStyle = "white";
+            ctx.fillRect(p.x, p.y, 2, 2);
+
+            if (p.life <= 0) particles.splice(i, 1);
+        });
+    }
+
+    setInterval(() => {
+        createFirework(
+            Math.random() * canvas.width,
+            Math.random() * canvas.height / 2
+        );
+    }, 700);
+
+    function animate() {
+        update();
+        requestAnimationFrame(animate);
+    }
+
+    animate();
+
+    window.addEventListener("resize", () => {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+    });
+}
+</script>
+
+</body>
+</html>
